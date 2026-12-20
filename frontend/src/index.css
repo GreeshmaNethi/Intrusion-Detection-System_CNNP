@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #fff4e8;
+  --bg-surface: rgba(255, 255, 255, 0.9);
+  --bg-subtle: #fff9f2;
+  --border-soft: rgba(146, 117, 245, 0.14);
+  --text-primary: #2a2338;
+  --text-secondary: #6c627c;
+  --coral: #ff8066;
+  --lagoon: #32cdb5;
+  --orchid: #9275f5;
+  --mango: #ffd36e;
+  --jade: #a8e6cf;
+}
+
+.dark {
+  --bg-canvas: #1c1629;
+  --bg-surface: rgba(40, 32, 58, 0.9);
+  --bg-subtle: #251d36;
+  --border-soft: rgba(168, 230, 207, 0.14);
+  --text-primary: #f9f2ec;
+  --text-secondary: #c0b4d1;
+}
+
+html,
+body {
+  min-height: 100%;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  color: var(--text-primary);
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(at 0% 0%, rgba(255, 128, 102, 0.18) 0px, transparent 48%),
+    radial-gradient(at 100% 0%, rgba(50, 205, 181, 0.18) 0px, transparent 46%),
+    radial-gradient(at 88% 92%, rgba(146, 117, 245, 0.16) 0px, transparent 48%),
+    radial-gradient(at 12% 85%, rgba(255, 211, 110, 0.22) 0px, transparent 44%);
+  background-attachment: fixed;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.dark body {
+  background-image:
+    radial-gradient(at 0% 0%, rgba(255, 128, 102, 0.14) 0px, transparent 45%),
+    radial-gradient(at 100% 0%, rgba(50, 205, 181, 0.12) 0px, transparent 45%),
+    radial-gradient(at 85% 95%, rgba(146, 117, 245, 0.18) 0px, transparent 50%);
+}
+
+@layer components {
+  .aurora-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-soft);
+    backdrop-filter: blur(12px);
+    @apply rounded-2xl shadow-card transition-all duration-200;
+  }
+
+  .aurora-btn-primary {
+    background: linear-gradient(135deg, #ff8066 0%, #9275f5 100%);
+    @apply text-white font-semibold rounded-xl px-4 py-2.5 shadow-glow hover:opacity-95 active:scale-[0.98] transition-all disabled:opacity-60 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2;
+  }
+
+  .aurora-btn-mint {
+    background: linear-gradient(135deg, #32cdb5 0%, #58b9a9 100%);
+    @apply text-white font-semibold rounded-xl px-4 py-2.5 shadow-soft hover:opacity-95 active:scale-[0.98] transition-all disabled:opacity-60 inline-flex items-center justify-center gap-2;
+  }
+
+  .aurora-btn-ghost {
+    border: 1px solid var(--border-soft);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    @apply font-medium rounded-xl px-3.5 py-2 hover:border-orchid/40 hover:shadow-soft transition-all inline-flex items-center justify-center gap-2;
+  }
+
+  .aurora-input {
+    border: 1px solid var(--border-soft);
+    background: var(--bg-subtle);
+    color: var(--text-primary);
+    @apply w-full rounded-xl px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-orchid/35 focus:border-orchid transition-all;
+  }
+
+  .aurora-gradient-text {
+    background: linear-gradient(135deg, #e85a3f 0%, #9275f5 55%, #1ca590 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(146, 117, 245, 0.28);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(146, 117, 245, 0.45);
+}
